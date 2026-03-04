@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WAVE Beauty 澐妍室 | 專業熱蠟除毛・孕婦除毛首選</title>
+    <meta name="description" content="WAVE Beauty 澐妍室提供頂級專業熱蠟除毛服務，主打孕婦專屬除毛、私密處除毛與全身美肌。如水波般溫柔包覆，給您最舒適的無痛除毛體驗。">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Serif+TC:wght@300;400;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        wave: {
+                            light: '#EAF2F8', // 淺水藍
+                            DEFAULT: '#A9Cce3', // 柔和藍
+                            dark: '#5499C7',  // 深波藍
+                        },
+                        nude: {
+                            light: '#FDFBF7', // 珍珠白
+                            DEFAULT: '#E6D5C3', // 奶茶裸膚
+                            dark: '#C8B29A',  // 深膚
+                        },
+                        text: {
+                            main: '#2C3E50', // 深灰藍
+                            light: '#5D6D7E',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        serif: ['Cormorant Garamond', 'Noto Serif TC', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* 自定義動畫與樣式 */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* 視差滾動背景 */
+        .parallax-bg {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        /* SVG 波浪動畫 */
+        .wave-container {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
+        }
+        .wave-svg {
+            position: relative;
+            display: block;
+            width: calc(150% + 1.3px);
+            height: 120px;
+        }
+        @media (min-width: 768px) {
+            .wave-svg { height: 200px; width: calc(100% + 1.3px); }
+        }
+        .wave-path {
+            animation: move-wave 20s linear infinite;
+            transform-origin: bottom;
+        }
+        .wave-path:nth-child(2) {
+            animation: move-wave 15s linear infinite reverse;
+            opacity: 0.5;
+        }
+        @keyframes move-wave {
+            0% { transform: translateX(0) scaleY(1); }
+            50% { transform: translateX(-25%) scaleY(1.1); }
+            100% { transform: translateX(-50%) scaleY(1); }
+        }
+
+        /* 導覽列滾動變色 */
+        .nav-scrolled {
+            background-color: rgba(253, 251, 247, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+        }
+        
+        /* 閃耀按鈕特效 */
+        .btn-shine {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-shine::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 20%;
+            height: 200%;
+            background: rgba(255,255,255,0.4);
+            transform: rotate(30deg);
+            transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+        .btn-shine:hover::after {
+            left: 120%;
+        }
+
+        /* 圖片懸浮縮放 */
+        .img-zoom-container {
+            overflow: hidden;
+        }
+        .img-zoom-container img {
+            transition: transform 0.7s ease;
+        }
+        .img-zoom-container:hover img {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="bg-nude-light text-text-main font-serif antialiased selection:bg-nude selection:text-white">
+
+    <!-- 導覽列 -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-6">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
+            <!-- Logo 區塊：請在此處替換您的 SVG -->
+            <a href="#" class="flex items-center gap-2 group">
+                <!-- 預設 SVG Logo (可替換) -->
+                <svg width="40" height="40" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="text-wave-dark group-hover:scale-110 transition-transform">
+                    <path d="M10 50 C 30 20, 40 80, 60 50 C 75 30, 85 60, 90 50" stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none"/>
+                    <path d="M20 60 C 40 30, 50 90, 70 60 C 85 40, 95 70, 100 60" stroke="#E6D5C3" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.8"/>
+                    <circle cx="50" cy="50" r="45" stroke="currentColor" stroke-width="2" fill="none" opacity="0.3"/>
+                </svg>
+                <div class="flex flex-col">
+                    <span class="text-xl md:text-2xl font-semibold tracking-wider font-sans">WAVE Beauty</span>
+                    <span class="text-xs tracking-[0.3em] text-text-light">澐妍室</span>
+                </div>
+            </a>
+
+            <!-- 桌面版選單 -->
+            <div class="hidden md:flex items-center gap-8 font-sans text-sm tracking-wide">
+                <a href="#about" class="hover:text-wave-dark transition-colors">關於澐妍</a>
+                <a href="#services" class="hover:text-wave-dark transition-colors">極致服務</a>
+                <a href="#maternity" class="hover:text-wave-dark transition-colors text-wave-dark font-medium">孕婦專屬</a>
+                <a href="#environment" class="hover:text-wave-dark transition-colors">空間氛圍</a>
+                <a href="#book" class="bg-text-main text-white px-6 py-2.5 rounded-full hover:bg-wave-dark transition-colors btn-shine">立即預約</a>
+            </div>
+
+            <!-- 手機版漢堡選單按鈕 -->
+            <button id="mobile-menu-btn" class="md:hidden text-text-main focus:outline-none">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <!-- 手機版選單 (預設隱藏) -->
+        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-nude-light/95 backdrop-blur-md shadow-lg border-t border-nude/30">
+            <div class="flex flex-col px-6 py-4 gap-4 font-sans text-center">
+                <a href="#about" class="mobile-link py-2 border-b border-nude/20">關於澐妍</a>
+                <a href="#services" class="mobile-link py-2 border-b border-nude/20">極致服務</a>
+                <a href="#maternity" class="mobile-link py-2 border-b border-nude/20 text-wave-dark font-medium">孕婦專屬</a>
+                <a href="#environment" class="mobile-link py-2 border-b border-nude/20">空間氛圍</a>
+                <a href="#book" class="mobile-link py-3 bg-text-main text-white rounded-full mt-2">立即預約</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero 首頁主視覺 -->
+    <header class="relative min-h-screen flex items-center justify-center overflow-hidden bg-nude">
+        <!-- 背景圖片 (使用質感佳的女性背部/肌膚特寫) -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&q=80&w=2000" alt="肌膚呵護" class="w-full h-full object-cover opacity-60">
+            <div class="absolute inset-0 bg-gradient-to-b from-nude-light/70 via-nude-light/40 to-nude-light/90"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto mt-16 reveal">
+            <span class="inline-block py-1 px-4 rounded-full bg-wave-light/80 text-wave-dark text-sm tracking-[0.2em] font-sans mb-6 backdrop-blur-sm border border-wave">
+                頂級熱蠟除毛美學
+            </span>
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6 text-text-main">
+                如水波般溫柔<br>
+                <span class="font-sans text-3xl md:text-5xl font-light italic text-text-light mt-2 block">Awaken Your Pure Beauty.</span>
+            </h1>
+            <p class="text-lg md:text-xl text-text-main/80 mb-10 max-w-2xl mx-auto font-sans font-light leading-relaxed">
+                專為亞洲女性與孕媽咪打造的私密呵護空間。<br class="hidden md:block">
+                揮別毛髮困擾，感受前所未有的清爽與自信。
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center font-sans">
+                <a href="#book" class="bg-text-main text-white px-10 py-4 rounded-full text-lg hover:bg-wave-dark transition-all transform hover:-translate-y-1 shadow-xl shadow-text-main/20 btn-shine w-full sm:w-auto">
+                    預約專屬時光
+                </a>
+                <a href="#services" class="text-text-main border-b border-text-main pb-1 hover:text-wave-dark hover:border-wave-dark transition-colors flex items-center gap-2 mt-4 sm:mt-0">
+                    探索服務 <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- 底部 SVG 波浪動畫 -->
+        <div class="wave-container text-nude-light">
+            <svg class="wave-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path class="wave-path" fill="currentColor" opacity="0.5" d="M0,60 C150,120 350,0 600,60 C850,120 1050,0 1200,60 L1200,120 L0,120 Z"></path>
+                <path class="wave-path" fill="currentColor" d="M0,80 C200,20 400,120 600,80 C800,40 1000,120 1200,80 L1200,120 L0,120 Z"></path>
+            </svg>
+        </div>
+    </header>
+
+    <!-- 關於我們 About -->
+    <section id="about" class="py-24 bg-nude-light relative">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="reveal img-zoom-container rounded-tl-[80px] rounded-br-[80px] overflow-hidden shadow-2xl relative">
+                    <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&q=80&w=1000" alt="舒適的美容空間" class="w-full h-[500px] object-cover">
+                    <!-- 裝飾圓圈 -->
+                    <div class="absolute -bottom-6 -right-6 w-32 h-32 bg-wave/20 rounded-full blur-xl -z-10"></div>
+                </div>
+                <div class="reveal space-y-6">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="h-px w-12 bg-wave-dark"></div>
+                        <span class="text-wave-dark font-sans tracking-widest text-sm uppercase">About Us</span>
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-bold">為什麼叫「澐妍室」？</h2>
+                    <p class="text-lg leading-relaxed text-text-light font-sans font-light">
+                        「澐」代表著大波浪，水不僅能洗淨一切，更具備溫柔包覆的力量；「妍」則意味著美麗與自信。
+                    </p>
+                    <p class="text-lg leading-relaxed text-text-light font-sans font-light">
+                        在 WAVE Beauty，我們堅持使用頂級植萃溫蠟，搭配專業無痛手法。我們深知每一次的除毛都是一種親密的託付，特別是對於孕媽咪。因此，我們打造了極具隱密性且絕對衛生的環境，讓您如沐波光般放鬆，帶走多餘的負擔，留下純粹的柔嫩肌膚。
+                    </p>
+                    <ul class="space-y-4 mt-8 font-sans">
+                        <li class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full bg-nude flex items-center justify-center text-text-main">
+                                <i data-lucide="check" class="w-4 h-4"></i>
+                            </div>
+                            <span>拋棄式耗材，嚴格醫療級消毒把關</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full bg-nude flex items-center justify-center text-text-main">
+                                <i data-lucide="check" class="w-4 h-4"></i>
+                            </div>
+                            <span>義大利原裝進口頂級低敏熱蠟</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full bg-nude flex items-center justify-center text-text-main">
+                                <i data-lucide="check" class="w-4 h-4"></i>
+                            </div>
+                            <span>一對一獨立包廂，保有絕對隱私</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 主打：孕婦除毛 Maternity (獨立區塊加強印象) -->
+    <section id="maternity" class="py-24 relative overflow-hidden bg-wave-light">
+        <!-- 背景裝飾 -->
+        <div class="absolute top-0 right-0 w-[800px] h-[800px] bg-white/40 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+            <div class="flex flex-col-reverse lg:flex-row gap-16 items-center">
+                <div class="w-full lg:w-1/2 reveal space-y-8">
+                    <span class="inline-block py-1 px-4 rounded-full bg-white text-wave-dark text-sm tracking-widest font-sans border border-wave/30">
+                        Signature Service
+                    </span>
+                    <h2 class="text-4xl md:text-5xl font-bold leading-tight">
+                        孕媽咪專屬<br>
+                        <span class="text-wave-dark">產前熱蠟呵護</span>
+                    </h2>
+                    <p class="text-lg text-text-light font-sans font-light leading-relaxed">
+                        準備迎接新生命的到來，您的身體值得最溫柔的對待。產前進行私密處熱蠟除毛，能大幅降低產後惡露沾黏的悶熱不適，減少感染風險，讓您清爽坐月子。
+                    </p>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4 font-sans">
+                        <div class="bg-white/60 p-6 rounded-2xl backdrop-blur-sm border border-white">
+                            <i data-lucide="heart-handshake" class="w-8 h-8 text-wave-dark mb-4"></i>
+                            <h4 class="font-semibold text-lg mb-2">專業孕婦手技</h4>
+                            <p class="text-sm text-text-light">受過專業孕期結構訓練，動作輕柔，隨時關注媽咪狀況。</p>
+                        </div>
+                        <div class="bg-white/60 p-6 rounded-2xl backdrop-blur-sm border border-white">
+                            <i data-lucide="shield-check" class="w-8 h-8 text-wave-dark mb-4"></i>
+                            <h4 class="font-semibold text-lg mb-2">溫和低敏蠟品</h4>
+                            <p class="text-sm text-text-light">精選適合孕期敏感肌膚的天然蠟品，降低拉扯不適感。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="pt-6">
+                        <p class="text-sm text-wave-dark font-sans mb-4 flex items-center gap-2">
+                            <i data-lucide="info" class="w-4 h-4"></i> 建議孕期滿 12 週且胎象穩定後進行預約。
+                        </p>
+                        <a href="#book" class="inline-flex items-center gap-2 bg-wave-dark text-white px-8 py-3 rounded-full hover:bg-text-main transition-colors font-sans shadow-lg shadow-wave-dark/30">
+                            諮詢孕婦方案 <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="w-full lg:w-1/2 reveal">
+                    <div class="relative">
+                        <!-- 真實照片感：孕婦放鬆情境 -->
+                        <img src="https://images.unsplash.com/photo-1531983412531-1f49a365ffed?auto=format&fit=crop&q=80&w=800" alt="孕婦放鬆" class="rounded-[2rem] w-full h-[600px] object-cover shadow-2xl">
+                        <!-- 飄浮裝飾 -->
+                        <div class="absolute -bottom-10 -left-10 bg-white p-6 rounded-2xl shadow-xl border border-nude/20 max-w-xs animate-bounce" style="animation-duration: 3s;">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-full bg-nude flex items-center justify-center text-text-main">
+                                    <i data-lucide="star" class="w-6 h-6 fill-current"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold font-sans">98% 媽咪推薦</p>
+                                    <p class="text-xs text-text-light font-sans">無痛感、極致清爽</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 綜合服務 Services -->
+    <section id="services" class="py-24 bg-nude-light">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="text-center mb-16 reveal">
+                <span class="text-wave-dark font-sans tracking-widest text-sm uppercase mb-2 block">Our Services</span>
+                <h2 class="text-3xl md:text-4xl font-bold">全方位美肌提案</h2>
+                <div class="w-24 h-1 bg-nude mx-auto mt-6"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="reveal bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow group">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&q=80&w=800" alt="私密處除毛" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                        <h3 class="absolute bottom-4 left-6 text-white text-2xl font-bold">VIO 私密處除毛</h3>
+                    </div>
+                    <div class="p-8 font-sans">
+                        <p class="text-text-light text-sm mb-6 leading-relaxed">
+                            告別生理期的悶熱異味，自信穿上比基尼。分為全除、造型保留，還給私密肌膚會呼吸的清爽感受。
+                        </p>
+                        <ul class="text-sm text-text-main space-y-2 mb-8 font-light">
+                            <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 rounded-full bg-wave-dark"></div>巴西式全除 (最推薦)</li>
+                            <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 rounded-full bg-wave-dark"></div>法式造型保留</li>
+                            <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 rounded-full bg-wave-dark"></div>比基尼線修整</li>
+                        </ul>
+                        <a href="#book" class="text-wave-dark font-medium hover:text-text-main transition-colors flex items-center gap-2">
+                            了解價格 <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="reveal bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow group delay-100">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&q=80&w=800" alt="全身除毛" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                        <h3 class="absolute bottom-4 left-6 text-white text-2xl font-bold">Body 全身美肌除毛</h3>
+                    </div>
+                    <div class="p-8 font-sans">
+                        <p class="text-text-light text-sm mb-6 leading-relaxed">
+                            擺脫毛手毛腳，連根拔除不留黑頭，並自帶輕微去角質效果，讓肌膚瞬間提亮一階，觸感柔滑細緻。
+                        </p>
+                        <ul class="text-sm text-text-main space-y-2 mb-8 font-light">
+                            <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 rounded-full bg-wave-dark"></div>腋下清爽除毛</li>
+                            <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 rounded-full bg-wave-dark"></div>半/全手臂、小/大腿</li>
+                            <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 rounded-full bg-wave-dark"></div>背部亮白除毛</li>
+                        </ul>
+                        <a href="#book" class="text-wave-dark font-medium hover:text-text-main transition-colors flex items-center gap-2">
+                            了解價格 <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="reveal bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow group delay-200">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&q=80&w=800" alt="臉部除毛" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                        <h3 class="absolute bottom-4 left-6 text-white text-2xl font-bold">Facial 臉部精緻除毛</h3>
+                    </div>
+                    <div class="p-8 font-sans">
+                        <p class="text-text-light text-sm mb-6 leading-relaxed">
+                            臉上細小汗毛容易讓妝容不服貼、膚色黯沉。透過溫和臉部專用蠟，找回透亮水煮蛋肌。
+                        </p>
+                        <ul class="text-sm text-text-main space-y-2 mb-8 font-light">
+                            <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 rounded-full bg-wave-dark"></div>立體修眉設計</li>
+                            <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 rounded-full bg-wave-dark"></div>嘴唇周邊去黑</li>
+                            <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 rounded-full bg-wave-dark"></div>全臉透亮除毛</li>
+                        </ul>
+                        <a href="#book" class="text-wave-dark font-medium hover:text-text-main transition-colors flex items-center gap-2">
+                            了解價格 <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 空間與見證 Environment & Testimonial -->
+    <section id="environment" class="py-24 bg-text-main text-white relative">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <!-- 照片牆 -->
+                <div class="grid grid-cols-2 gap-4 reveal">
+                    <img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&q=80&w=600" alt="美容室環境" class="rounded-2xl w-full h-48 md:h-64 object-cover mt-8">
+                    <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&q=80&w=600" alt="精緻蠟品" class="rounded-2xl w-full h-48 md:h-64 object-cover">
+                    <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&q=80&w=600" alt="放鬆角落" class="rounded-2xl w-full h-48 md:h-64 object-cover col-span-2">
+                </div>
+                
+                <!-- 見證 -->
+                <div class="flex flex-col justify-center reveal">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-8">給自己一段<br><span class="text-nude">無壓力的純淨時光</span></h2>
+                    <p class="text-white/70 font-sans font-light leading-relaxed mb-12 text-lg">
+                        從踏入澐妍室的那一刻起，空氣中的精油香氛、柔和的暖光、無微不至的細節，都是為了讓您卸下日常防備，安心享受變美的過程。
+                    </p>
+                    
+                    <div class="bg-white/10 p-8 rounded-3xl backdrop-blur-sm relative">
+                        <i data-lucide="quote" class="w-12 h-12 text-nude/40 absolute top-6 right-6"></i>
+                        <p class="font-sans font-light italic text-lg leading-relaxed mb-6">
+                            「懷孕後期分泌物變多非常不舒服，第一次來澐妍室做孕婦除毛，除毛師超級溫柔！不僅手法俐落沒想像中痛，環境也超有隱私，產前一定還要再來！」
+                        </p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-nude rounded-full flex items-center justify-center text-text-main font-bold font-sans">
+                                L
+                            </div>
+                            <div class="font-sans">
+                                <p class="font-bold text-nude">林小姐 (孕期 32 週)</p>
+                                <p class="text-xs text-white/50">體驗項目：孕婦 VIO 全除</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 行動呼籲 Call to Action -->
+    <section id="book" class="py-24 bg-nude text-center relative overflow-hidden">
+        <!-- 裝飾圓環 -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] border-[1px] border-white/30 rounded-full"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] border-[1px] border-white/20 rounded-full"></div>
+
+        <div class="max-w-3xl mx-auto px-6 relative z-10 reveal">
+            <h2 class="text-4xl md:text-5xl font-bold text-text-main mb-6">準備好迎接柔滑新肌了嗎？</h2>
+            <p class="text-lg text-text-main/80 font-sans font-light mb-10">
+                WAVE Beauty 採全預約制，為每位顧客保留最完整的專屬時光。<br>點擊下方按鈕加入官方 LINE，由專人為您安排服務。
+            </p>
+            
+            <div class="flex flex-col sm:flex-row justify-center gap-4 font-sans">
+                <!-- 模擬 LINE 按鈕，使用綠色系提升識別度 -->
+                <a href="#" class="bg-[#06C755] text-white px-10 py-4 rounded-full text-lg font-medium hover:bg-[#05b34c] transition-all transform hover:-translate-y-1 shadow-xl shadow-[#06C755]/30 btn-shine flex items-center justify-center gap-2">
+                    <svg viewBox="0 0 24 24" class="w-6 h-6 fill-current" xmlns="http://www.w3.org/2000/svg"><path d="M24 10.304c0-5.369-5.383-9.738-12-9.738-6.616 0-12 4.369-12 9.738 0 4.814 4.269 8.846 10.036 9.608.391.084.922.258 1.057.592.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24.986.866.52 1.107-.467 5.967-3.515 8.273-6.109 1.226-1.365 1.894-2.859 1.894-4.524l-.001-.004-.001-.005.002.012zM8.525 13.344H6.208c-.287 0-.521-.234-.521-.521V8.14c0-.287.234-.521.521-.521.287 0 .521.234.521.521v4.161h1.795c.287 0 .521.234.521.521 0 .287-.234.521-.521.521zm2.34-5.204c0-.287.234-.521.521-.521.287 0 .521.234.521.521v4.683c0 .287-.234.521-.521.521-.287 0-.521-.234-.521-.521V8.14zm5.105 4.683c0 .287-.234.521-.521.521h-2.148c-.287 0-.521-.234-.521-.521V8.14c0-.287.234-.521.521-.521h2.148c.287 0 .521.234.521.521 0 .287-.234.521-.521.521h-1.628v1.077h1.628c.287 0 .521.234.521.521 0 .287-.234.521-.521.521h-1.628v1.173h1.628c.287 0 .521.234.521.521zM17.8 8.14c0-.287.234-.521.521-.521.287 0 .521.234.521.521v4.683c0 .287-.234.521-.521.521-.287 0-.521-.234-.521-.521V8.14z"/></svg>
+                    LINE 線上預約
+                </a>
+                <a href="https://instagram.com" target="_blank" class="bg-white text-text-main px-10 py-4 rounded-full text-lg font-medium hover:bg-gray-50 transition-all shadow-lg flex items-center justify-center gap-2">
+                    <i data-lucide="instagram" class="w-5 h-5"></i> 追蹤最新作品
+                </a>
+            </div>
+            
+            <p class="mt-8 text-sm text-text-main/60 font-sans">
+                首次體驗享專屬優惠，詳情請私訊官方 LINE。
+            </p>
+        </div>
+    </section>
+
+    <!-- 頁尾 Footer -->
+    <footer class="bg-nude-light pt-16 pb-8 border-t border-nude/30 font-sans">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+            <div>
+                <!-- 底部 Logo -->
+                <div class="flex items-center gap-2 mb-4">
+                    <svg width="24" height="24" viewBox="0 0 100 100" fill="none" class="text-wave-dark">
+                        <path d="M10 50 C 30 20, 40 80, 60 50 C 75 30, 85 60, 90 50" stroke="currentColor" stroke-width="6" stroke-linecap="round" fill="none"/>
+                    </svg>
+                    <span class="text-xl font-semibold tracking-wider text-text-main">WAVE Beauty</span>
+                </div>
+                <p class="text-text-light text-sm leading-relaxed mb-6">
+                    WAVE Beauty 澐妍室<br>
+                    如水波般溫柔，喚醒肌膚的純粹之美。
+                </p>
+                <div class="flex gap-4 text-text-light">
+                    <a href="#" class="hover:text-wave-dark transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                    <a href="#" class="hover:text-wave-dark transition-colors"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                </div>
+            </div>
+            
+            <div>
+                <h4 class="font-bold text-text-main mb-4 font-serif text-lg">聯絡資訊</h4>
+                <ul class="text-sm text-text-light space-y-3">
+                    <li class="flex items-start gap-2">
+                        <i data-lucide="map-pin" class="w-4 h-4 mt-0.5 text-wave-dark"></i>
+                        <span>台北市大安區ＯＯ路ＯＯ段 123 號 2 樓<br>(近捷運忠孝復興站 3 號出口)</span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <i data-lucide="clock" class="w-4 h-4 text-wave-dark"></i>
+                        <span>週一至週日 11:00 - 20:00 (全預約制)</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <div>
+                <h4 class="font-bold text-text-main mb-4 font-serif text-lg">注意事項</h4>
+                <ul class="text-sm text-text-light space-y-2 list-disc pl-4">
+                    <li>請預留毛髮長度約 0.5 - 1 公分以達最佳效果。</li>
+                    <li>除毛前後一週請避免酸類煥膚及過度曝曬。</li>
+                    <li>孕媽咪請於懷孕滿 12 週且經醫師評估穩定後預約。</li>
+                    <li>為維護隱私與品質，男性恕不接待，且禁止攜伴進入包廂。</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="text-center text-xs text-text-light/60 border-t border-nude/30 pt-8">
+            &copy; 2024 WAVE Beauty 澐妍室. All Rights Reserved. Designed with elegance.
+        </div>
+    </footer>
+
+    <!-- 右下角浮動預約按鈕 -->
+    <a href="#book" class="fixed bottom-6 right-6 bg-text-main text-white w-14 h-14 rounded-full flex items-center justify-center shadow-2xl hover:bg-wave-dark transition-all hover:scale-110 z-50 group">
+        <i data-lucide="calendar-heart" class="w-6 h-6 group-hover:animate-pulse"></i>
+    </a>
+
+    <!-- 腳本 -->
+    <script>
+        // 初始化 Lucide Icons
+        lucide.createIcons();
+
+        // 滾動動畫 (Intersection Observer)
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealCallback = (entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target); // 動畫只播放一次
+                }
+            });
+        };
+
+        const revealOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const revealObserver = new IntersectionObserver(revealCallback, revealOptions);
+        
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // 導覽列滾動變色
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('nav-scrolled');
+                navbar.classList.remove('py-6');
+            } else {
+                navbar.classList.remove('nav-scrolled');
+                navbar.classList.add('py-6');
+            }
+        });
+
+        // 手機版選單切換
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
